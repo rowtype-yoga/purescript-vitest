@@ -2,7 +2,8 @@ import {describe, test, vi, beforeAll, afterAll, beforeEach, afterEach} from "vi
 
 
 export const testImpl = (name, t) => test(name, async () => {
-    Object.defineProperty(window, 'matchMedia', {
+    // Only a DOM environment has a window to stub; under node the test just runs.
+    if (typeof window !== "undefined") Object.defineProperty(window, 'matchMedia', {
         writable: true,
         value: vi.fn().mockImplementation((query) => ({
             matches: false,
@@ -18,6 +19,8 @@ export const testImpl = (name, t) => test(name, async () => {
     await t()
 })
 
+
+export const skipImpl = (name, t) => test.skip(name, t)
 
 export const describeImpl = (name, t) => describe(name, t)
 
